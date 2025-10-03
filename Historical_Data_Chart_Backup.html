@@ -1,0 +1,22 @@
+<div style="text-align:center;font-family:Arial,sans-serif;">
+<h1>Combined Incident Metrics Report</h1>
+
+<div style="width:90%;margin:40px auto;max-width:800px;padding:20px;border:1px solid #ccc;border-radius:8px;box-shadow:0 4px 8px rgba(0,0,0,0.1);">
+<h2>Monthly Incidents Created (Absolute Count)</h2>
+<canvas id="incidentsCreatedChart"></canvas>
+</div>
+
+<div style="width:90%;margin:40px auto;max-width:800px;padding:20px;border:1px solid #ccc;border-radius:8px;box-shadow:0 4px 8px rgba(0,0,0,0.1);">
+<h2>Monthly Incidents Inside Deadline (Percentage)</h2>
+<canvas id="insideDeadlineChart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+var ctx1=document.getElementById('incidentsCreatedChart');
+new Chart(ctx1,{type:'bar',data:{labels:["January","February","March","April","May","June","July","August","September"],datasets:[{label:'Number of Incidents',data:[608,764,915,819,725,719,668,566,557],backgroundColor:'rgba(54,162,235,0.6)',borderColor:'rgba(54,162,235,1)',borderWidth:1} ]},options:{responsive:true,scales:{y:{beginAtZero:true,title:{display:true,text:'Number of Incidents'}}},plugins:{title:{display:false}}}});
+
+var ctx2=document.getElementById('insideDeadlineChart');
+new Chart(ctx2,{type:'line',data:{labels:["January","February","March","April","May","June","July","August","September"],datasets:[{label:'Percentage (%)',data:[78.94,80.23,88.19,82.05,84.68,83.86,84.13,86.92,92.63],backgroundColor:'rgba(75,192,192,0.2)',borderColor:'rgba(75,192,192,1)',borderWidth:2,fill:true,tension:0.4} ]},options:{responsive:true,scales:{y:{beginAtZero:false,title:{display:true,text:'Percentage (%)'}}},plugins:{title:{display:false}}}});
+</script>
+</div>
